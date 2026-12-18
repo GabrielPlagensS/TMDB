@@ -4,15 +4,18 @@ type Props = { aba: Aba; mudar: (a: Aba) => void; busca: string; buscar: (s: str
 
 export default function Header({ aba, mudar, busca, buscar }: Props) {
   return (
-    <header className="bg-[#3B104F]">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 p-4">
-        <strong className="text-2xl">Lanterna Roxa</strong>
-        <nav className="flex flex-wrap gap-1">
+    <header>
+      <div className="bar">
+        <button className="brand" onClick={() => mudar("inicio")}><img src="/favicon.svg" alt="" width="36" height="36" />Lanterna <span>Roxa</span></button>
+        <nav aria-label="Catálogo">
           {abas.map(([id, rotulo]) => (
-            <button key={id} onClick={() => mudar(id)} className={`rounded-full px-4 py-1.5 ${aba === id && !busca ? "bg-white text-[#3B104F]" : "hover:bg-white/10"}`}>{rotulo}</button>
+            <button key={id} onClick={() => mudar(id)} aria-current={aba === id && !busca.trim() ? "page" : undefined}>{rotulo}</button>
           ))}
         </nav>
-        <input type="search" value={busca} onChange={(e) => buscar(e.target.value)} placeholder="Buscar filme ou série" aria-label="Buscar" className="w-full rounded-full bg-black/30 px-4 py-2 sm:w-64" />
+        <label className="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" value={busca} onChange={(e) => buscar(e.target.value)} placeholder="Buscar filme ou série" aria-label="Buscar" />
+        </label>
       </div>
     </header>
   );

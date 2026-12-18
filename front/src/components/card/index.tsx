@@ -1,13 +1,15 @@
-import { img, nome, ano, type Titulo } from "../../types";
+import { img, nome, ano, tipo, type Titulo } from "../../types";
 
-export default function Card({ t, abrir, largura = "w-36 sm:w-44" }: { t: Titulo; abrir: (t: Titulo) => void; largura?: string }) {
+export default function Card({ t, abrir, largura = "" }: { t: Titulo; abrir: (t: Titulo) => void; largura?: string }) {
   return (
-    <button onClick={() => abrir(t)} className={`${largura} shrink-0 cursor-pointer snap-start text-left`}>
-      {t.poster_path
-        ? <img src={img(t.poster_path)} alt="" loading="lazy" className="aspect-[2/3] w-full rounded-[5%] object-cover" />
-        : <div className="aspect-[2/3] rounded-[5%] bg-[#3B104F]" />}
-      <p className="mt-2 truncate font-semibold">{nome(t)}</p>
-      <p className="text-sm text-purple-200/70">{ano(t)} · ★ {t.vote_average.toFixed(1)}</p>
+    <button onClick={() => abrir(t)} className={`${largura} poster min-w-0 shrink-0 cursor-pointer snap-start text-left`}>
+      <span className="cover">
+        <span>Sem pôster</span>
+        {t.poster_path && <img src={img(t.poster_path)} alt="" loading="lazy" onError={e => e.currentTarget.hidden = true} />}
+        {t.vote_average > 0 && <span className="rating">★ {t.vote_average.toFixed(1)}</span>}
+      </span>
+      <span className="mt-2 block truncate font-semibold" title={nome(t)}>{nome(t)}</span>
+      <span className="text-sm text-[#b9b4ca]">{[tipo(t) === "movie" ? "Filme" : "Série", ano(t)].filter(Boolean).join(" · ")}</span>
     </button>
   );
 }
